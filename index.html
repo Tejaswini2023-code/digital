@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digitalpreneur Multi-Section Landing Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: #222;
+      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4, #fad0c4, #fbc2eb, #a1c4fd, #c2ffd8, #fda085);
+      background-size: 180% 180%;
+      animation: rainbowBG 12s ease infinite;
+      min-height: 100vh;
+    }
+
+    @keyframes rainbowBG {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    section {
+      width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .img-section img {
+      width: 92vw;
+      max-width: 420px;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin: 36px auto 12px auto;
+      display: block;
+      background: #fff;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      margin: 20px 0;
+      font-size: 2.5rem;
+      color: #0e7d88;
+      font-weight: bold;
+    }
+
+    .stat-label {
+      color: #273263;
+      font-size: 1.6rem;
+      max-width: 700px;
+      margin: 10px auto;
+    }
+
+    .btn-whatsapp {
+      display: inline-block;
+      font-size: 1.18rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      padding: 16px 0;
+      background: linear-gradient(90deg,#51eaea 0%, #3967ff 100%);
+      color: #fff;
+      border-radius: 12px;
+      width: 320px;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(49,103,255,0.14);
+      margin: 20px auto;
+      transition: background 0.18s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:hover {
+      background: linear-gradient(90deg,#3967ff 0%, #51eaea 100%);
+      box-shadow: 0 4px 24px rgba(49,103,255,0.21);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      color: #3967ff;
+      font-weight: bold;
+      margin-top: 10px;
+      margin-bottom: 22px;
+    }
+
+    .coach-desc {
+      color: #222;
+      font-size: 1.15rem;
+      line-height: 2.2;
+      max-width: 700px;
+      margin: 0 auto 7px auto;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .coach-highlight {
+      color: #0e7d88;
+      font-weight: bold;
+    }
+
+    .details-label {
+      color: #3967ff;
+      font-size: 1.11rem;
+      font-weight: bold;
+      margin-top: 9px;
+      margin-bottom: 11px;
+    }
+
+    .input-section {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.9);
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .input-section label {
+      display: block;
+      font-size: 1.1rem;
+      color: #273263;
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .input-section input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .note {
+      color: #444;
+      font-size: 0.95rem;
+      margin-top: 14px;
+    }
+
+    .faq-header {
+      color: #3967ff;
+      font-size: 2.1rem;
+      font-weight: bold;
+      margin: 40px auto 22px auto;
+      text-align: center;
+    }
+
+    .faq-content {
+      font-size: 1.23rem;
+      margin-bottom: 30px;
+      color: #273263;
+      background: rgba(255,255,255,0.75);
+      border-radius: 8px;
+      display: inline-block;
+      padding: 4px 14px;
+      text-align: center;
+    }
+
+    .intro-block {
+      font-size: 1.4rem;
+      text-align: center;
+      line-height: 1.6;
+      margin: 40px auto 20px auto;
+    }
+
+    .intro-name {
+      font-size: 2rem;
+      font-weight: bold;
+      display: block;
+      margin-top: 16px;
+    }
+
+    @media (max-width:640px){
+      .stat-row { gap: 30px; font-size:1.6rem; flex-wrap: wrap; }
+      .stat-label { font-size:1.2rem; }
+      .img-section img { max-width: 320px; }
+      .faq-header { font-size:1.3rem; }
+      .btn-whatsapp {font-size:1rem;width:97vw;}
+      .section-title, .coach-desc, .details-label, .join-list {font-size:1rem;}
+    }
+  </style>
+
+  <script>
+    function openWhatsApp() {
+      const name = document.getElementById('name').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const profession = document.getElementById('profession').value.trim();
+
+      if (!name || !age || !profession) {
+        alert('Please fill out all fields before sending.');
+        return;
+      }
+
+      const message = `Hi, I'm interested to get started.%0AName: ${name}%0AAge: ${age}%0AProfession: ${profession}`;
+      const whatsappUrl = `https://wa.me/916303875168?text=${message}`;
+      window.open(whatsappUrl, '_blank');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Section 1 -->
+  <section>
+    <div class="intro-block">
+      🌟 Join over thousand+ students and housewives who have successfully built their income online with
+      <span class="intro-name">TRIVENI THEERDHALA 👩‍💼</span>
+    </div>
+    <button class="btn-whatsapp" onclick="openWhatsApp()">📲 Chat On WhatsApp</button>
+  </section>
+
+  <!-- Section 2 -->
+  <section>
+    <div class="section-title">Hi, I'm <span class="coach-highlight" style="font-size:1.7rem;">Triveni Theerdhala 👩‍💻</span></div>
+    <div class="coach-desc">
+      I'm a <span class="coach-highlight">Business Consultant 💼</span> helping people from all walks of life — businessmen, job holders, students, and housewives — build a genuine and sustainable online income using real skills.💡<br>
+      Whether you want to earn extra income or build a full-time online career, I can guide you step-by-step.🧠<br>
+      With 2 years of experience in coaching and training, and after conducting 1000+ workshops and seminars across India, I've helped hundreds start their online earning journey. 📈
+    </div>
+
+    <div class="details-label">📞 My WhatsApp Number: +916303875168</div>
+
+    <div class="input-section">
+      <label for="name">👤 Name:</label>
+      <input type="text" id="name" placeholder="Enter your name">
+
+      <label for="age">🎂 Age:</label>
+      <input type="text" id="age" placeholder="Enter your age">
+
+      <label for="profession">💼 Current Profession:</label>
+      <input type="text" id="profession" placeholder="Enter your profession">
+
+      <div class="note"><strong style="color:#e54242;">⚠️ Note:</strong> Please save my WhatsApp number in your contacts before sending a message. Without saving, you may not receive a response.</div>
+    </div>
+
+    <button class="btn-whatsapp" onclick="openWhatsApp()">📲 Chat On WhatsApp</button>
+  </section>
+
+  <!-- Section 3 -->
+  <section>
+    <div class="section-title">🎯 What Happens When You Join?</div>
+    <div class="coach-desc" style="text-align:left;">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>🤝 You will instantly connect with me (<span class="coach-highlight">Triveni Theerdhala</span>) on WhatsApp for personal guidance.</li>
+        <li>🛠️ You'll unlock complete access to a proven step-by-step training and earning system.</li>
+        <li>📚 You'll receive daily mentorship, support, and all the tools you need to succeed.</li>
+        <li>🚀 You can start your online earning journey confidently from your very first week.</li>
+      </ul>
+    </div>
+    <button class="btn-whatsapp" onclick="openWhatsApp()">📲 Chat On WhatsApp</button>
+  </section>
+
+  <!-- Section 4 -->
+  <section class="img-section">
+    <img src="C:\Users\Thadi\OneDrive\Documents\siri waste.jpg" alt="Leadership Conclave">
+    <div class="stat-row">
+      <div>1️⃣</div>
+      <div>1000➕</div>
+    </div>
+    <div class="stat-label">📆 Years of experience in training and coaching</div>
+    <div class="stat-label">🎤 1000+ Seminars and workshops conducted in the last 1 year</div>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="faq-section">
+    <div class="faq-header"> Frequently Asked Questions ❓</div>
+    <div class="faq-content">
+      "What work will I do?", "Is this legit?", "How much time will I need?" 🤔
+    </div>
+    <button class="btn-whatsapp" onclick="openWhatsApp()">📲 Chat On WhatsApp</button>
+  </section>
+
+</body>
+</html>
